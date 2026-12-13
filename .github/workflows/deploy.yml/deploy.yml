@@ -21,22 +21,21 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Télécharger le code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Installer Node.js
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
-      - name: Installer les dépendances
+      - name: Install dependencies
         run: npm install
 
-      - name: Construire IVOQUIZ
+      - name: Build IVOQUIZ
         run: npm run build
 
-      - name: Préparer le site
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -50,7 +49,7 @@ jobs:
     needs: build
 
     steps:
-      - name: Publier IVOQUIZ
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
         
